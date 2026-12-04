@@ -1,0 +1,533 @@
+﻿<UserControl x:Class="TaskManager.UI.Views.ProjectTasksView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:TaskManager.UI.Converters"
+             Background="#202329"
+             Foreground="#E5E7EB">
+
+    <UserControl.Resources>
+
+        <converters:TaskPriorityToStringConverter
+            x:Key="TaskPriorityConverter"/>
+
+        <!-- Кнопка изменения -->
+        <Style x:Key="TaskActionButton" TargetType="Button">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#414B5A"/>
+            <Setter Property="Foreground" Value="#B8D0F5"/>
+            <Setter Property="Margin" Value="0,0,7,0"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#4B586B"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#303742"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Кнопка удаления -->
+        <Style x:Key="TaskDeleteButton"
+               TargetType="Button"
+               BasedOn="{StaticResource TaskActionButton}">
+
+            <Setter Property="Background" Value="#493337"/>
+            <Setter Property="Foreground" Value="#F09A9A"/>
+            <Setter Property="Margin" Value="0"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#624047"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#3D292D"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="TaskCardTemplate">
+            <Border Background="#323842"
+                    CornerRadius="7"
+                    Padding="13"
+                    Margin="0,0,0,10"
+                    BorderBrush="#414955"
+                    BorderThickness="1"
+                    PreviewMouseLeftButtonDown="TaskCard_PreviewMouseLeftButtonDown"
+                    PreviewMouseMove="TaskCard_PreviewMouseMove">
+
+                <StackPanel>
+
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="#E5E7EB"
+                               TextWrapping="Wrap"/>
+
+                    <TextBlock Text="{Binding Description}"
+                               FontSize="11"
+                               Foreground="#A0A9B7"
+                               TextWrapping="Wrap"
+                               Margin="0,7,0,10"
+                               MaxHeight="55"/>
+
+                    <Border Background="#252B34"
+                            CornerRadius="4"
+                            Padding="7,5"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,9">
+
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="{DynamicResource PriorityLabel}"
+                                       FontSize="10"
+                                       Foreground="#929CAB"/>
+
+                            <TextBlock Text="{Binding Priority, Converter={StaticResource TaskPriorityConverter}}"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#83A9E8"
+                                       Margin="5,0,0,0"/>
+
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal"
+                                Margin="0,0,0,11">
+
+                        <TextBlock Text="{DynamicResource DueDateLabel}"
+                                   FontSize="10"
+                                   Foreground="#929CAB"/>
+
+                        <TextBlock Text="{Binding DueDate, StringFormat='{}{0:dd.MM.yyyy}'}"
+                                   FontSize="10"
+                                   Foreground="#929CAB"
+                                   Margin="5,0,0,0"/>
+
+                    </StackPanel>
+
+                    <Border Height="1"
+                            Background="#414955"
+                            Margin="0,0,0,9"/>
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <Button Content="{DynamicResource Edit}"
+                                Click="EditTaskButton_Click"
+                                Style="{StaticResource TaskActionButton}"/>
+
+                        <Button Content="{DynamicResource Delete}"
+                                Click="DeleteTaskButton_Click"
+                                Style="{StaticResource TaskDeleteButton}"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <Style x:Key="ColumnCountStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#8993A2"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="22">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Информация о проекте -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,24">
+
+            <TextBlock Text="{DynamicResource ProjectLabel}"
+                       FontSize="11"
+                       FontWeight="SemiBold"
+                       Foreground="#8993A2"/>
+
+            <TextBlock x:Name="ProjectNameTextBlock"
+                       Text="{Binding Project.Name}"
+                       FontSize="25"
+                       FontWeight="SemiBold"
+                       Foreground="#E5E7EB"
+                       Margin="0,5,0,0"/>
+
+            <TextBlock x:Name="ProjectDescriptionTextBlock"
+                       Text="{Binding Project.Description}"
+                       FontSize="13"
+                       Foreground="#A0A9B7"
+                       TextWrapping="Wrap"
+                       Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- Заголовок доски -->
+        <Grid Grid.Row="1"
+              Margin="0,0,0,17">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel VerticalAlignment="Center">
+
+                <TextBlock Text="{DynamicResource TaskBoardTitle}"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="#DCE1E9"/>
+
+                <TextBlock Text="{DynamicResource DragTasksHint}"
+                           FontSize="11"
+                           Foreground="#8993A2"
+                           Margin="0,4,0,0"/>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="{DynamicResource CreateTask}"
+                    Click="CreateTaskButton_Click"
+                    Padding="15,8"
+                    Background="#4779D0"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Cursor="Hand"/>
+
+        </Grid>
+
+        <!-- Kanban-доска -->
+        <ScrollViewer Grid.Row="2"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled">
+
+            <StackPanel Orientation="Horizontal">
+
+                <!-- К выполнению -->
+                <Border Width="255"
+                        Background="#292E36"
+                        CornerRadius="8"
+                        Padding="11"
+                        Margin="0,0,12,0"
+                        AllowDrop="True"
+                        Tag="Todo"
+                        DragOver="TaskColumn_DragOver"
+                        Drop="TaskColumn_Drop">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Margin="3,3,3,13">
+
+                            <Border Width="7"
+                                    Height="7"
+                                    CornerRadius="4"
+                                    Background="#8795A8"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"/>
+
+                            <TextBlock Text="{DynamicResource StatusTodo}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#C0C8D4"/>
+
+                            <TextBlock x:Name="TodoCountTextBlock"
+                                       DockPanel.Dock="Right"
+                                       Text="{Binding TodoCount}"
+                                       Style="{StaticResource ColumnCountStyle}"/>
+
+                        </DockPanel>
+
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      AllowDrop="True"
+                                      DragOver="TaskColumn_DragOver"
+                                      Drop="TaskColumn_Drop">
+
+                            <ItemsControl x:Name="TodoTasksList"
+                                          ItemsSource="{Binding TodoTasks}"/>
+
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- В работе -->
+                <Border Width="255"
+                        Background="#292E36"
+                        CornerRadius="8"
+                        Padding="11"
+                        Margin="0,0,12,0"
+                        AllowDrop="True"
+                        Tag="InProgress"
+                        DragOver="TaskColumn_DragOver"
+                        Drop="TaskColumn_Drop">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Margin="3,3,3,13">
+
+                            <Border Width="7"
+                                    Height="7"
+                                    CornerRadius="4"
+                                    Background="#4D83D8"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"/>
+
+                            <TextBlock Text="{DynamicResource StatusInProgress}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#83A9E8"/>
+
+                            <TextBlock x:Name="InProgressCountTextBlock"
+                                       DockPanel.Dock="Right"
+                                       Text="{Binding InProgressCount}"
+                                       Style="{StaticResource ColumnCountStyle}"/>
+
+                        </DockPanel>
+
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      AllowDrop="True"
+                                      DragOver="TaskColumn_DragOver"
+                                      Drop="TaskColumn_Drop">
+
+                            <ItemsControl x:Name="InProgressTasksList"
+                                          ItemsSource="{Binding InProgressTasks}"/>
+
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- На проверке -->
+                <Border Width="255"
+                        Background="#292E36"
+                        CornerRadius="8"
+                        Padding="11"
+                        Margin="0,0,12,0"
+                        AllowDrop="True"
+                        Tag="Review"
+                        DragOver="TaskColumn_DragOver"
+                        Drop="TaskColumn_Drop">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Margin="3,3,3,13">
+
+                            <Border Width="7"
+                                    Height="7"
+                                    CornerRadius="4"
+                                    Background="#D5A34D"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"/>
+
+                            <TextBlock Text="{DynamicResource StatusReview}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#E0B96E"/>
+
+                            <TextBlock x:Name="ReviewCountTextBlock"
+                                       DockPanel.Dock="Right"
+                                       Text="{Binding ReviewCount}"
+                                       Style="{StaticResource ColumnCountStyle}"/>
+
+                        </DockPanel>
+
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      AllowDrop="True"
+                                      DragOver="TaskColumn_DragOver"
+                                      Drop="TaskColumn_Drop">
+
+                            <ItemsControl x:Name="ReviewTasksList"
+                                          ItemsSource="{Binding ReviewTasks}"/>
+
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- Завершено -->
+                <Border Width="255"
+                        Background="#292E36"
+                        CornerRadius="8"
+                        Padding="11"
+                        Margin="0,0,12,0"
+                        AllowDrop="True"
+                        Tag="Completed"
+                        DragOver="TaskColumn_DragOver"
+                        Drop="TaskColumn_Drop">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Margin="3,3,3,13">
+
+                            <Border Width="7"
+                                    Height="7"
+                                    CornerRadius="4"
+                                    Background="#55A875"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"/>
+
+                            <TextBlock Text="{DynamicResource StatusCompleted}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#7CCB98"/>
+
+                            <TextBlock x:Name="CompletedCountTextBlock"
+                                       DockPanel.Dock="Right"
+                                       Text="{Binding CompletedCount}"
+                                       Style="{StaticResource ColumnCountStyle}"/>
+
+                        </DockPanel>
+
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      AllowDrop="True"
+                                      DragOver="TaskColumn_DragOver"
+                                      Drop="TaskColumn_Drop">
+
+                            <ItemsControl x:Name="CompletedTasksList"
+                                          ItemsSource="{Binding CompletedTasks}"/>
+
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- Отменено -->
+                <Border Width="255"
+                        Background="#292E36"
+                        CornerRadius="8"
+                        Padding="11"
+                        AllowDrop="True"
+                        Tag="Cancelled"
+                        DragOver="TaskColumn_DragOver"
+                        Drop="TaskColumn_Drop">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <DockPanel Margin="3,3,3,13">
+
+                            <Border Width="7"
+                                    Height="7"
+                                    CornerRadius="4"
+                                    Background="#C87878"
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"/>
+
+                            <TextBlock Text="{DynamicResource StatusCancelled}"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#E08D8D"/>
+
+                            <TextBlock x:Name="CancelledCountTextBlock"
+                                       DockPanel.Dock="Right"
+                                       Text="{Binding CancelledCount}"
+                                       Style="{StaticResource ColumnCountStyle}"/>
+
+                        </DockPanel>
+
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      AllowDrop="True"
+                                      DragOver="TaskColumn_DragOver"
+                                      Drop="TaskColumn_Drop">
+
+                            <ItemsControl x:Name="CancelledTasksList"
+                                          ItemsSource="{Binding CancelledTasks}"/>
+
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

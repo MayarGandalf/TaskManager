@@ -1,0 +1,319 @@
+﻿<Window x:Class="TaskManager.UI.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource LoginTitle}"
+        Height="640"
+        Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#202329"
+        Foreground="#E5E7EB">
+
+    <Window.Resources>
+
+        <!-- Кнопка входа -->
+        <Style x:Key="LoginPrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#4779D0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#5688DF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#365FA8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Дополнительная кнопка -->
+        <Style x:Key="LoginSecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#83A9E8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#303742"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#252B34"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Поля ввода -->
+        <Style x:Key="LoginInput" TargetType="TextBox">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#46505E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="LoginPasswordInput" TargetType="PasswordBox">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#46505E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#FFFFFF"/>
+        </Style>
+
+        <!-- Элемент выпадающего списка -->
+        <Style x:Key="LoginComboBoxItemStyle"
+               TargetType="{x:Type ComboBoxItem}">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="#414B5A"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="#414B5A"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Тёмный ComboBox -->
+        <Style x:Key="LoginComboBox" TargetType="{x:Type ComboBox}">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#46505E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="ItemContainerStyle"
+                    Value="{StaticResource LoginComboBoxItemStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                        <Grid>
+
+                            <Border x:Name="ComboBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"/>
+
+                            <ToggleButton
+                                x:Name="DropDownToggle"
+                                Focusable="False"
+                                IsChecked="{Binding IsDropDownOpen,
+                                    RelativeSource={RelativeSource TemplatedParent},
+                                    Mode=TwoWay}"
+                                ClickMode="Press"
+                                Background="Transparent"
+                                BorderThickness="0">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <Grid Background="Transparent">
+                                            <Path HorizontalAlignment="Right"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,12,0"
+                                                  Data="M 0 0 L 4 4 L 8 0"
+                                                  Stroke="#C5CBD5"
+                                                  StrokeThickness="1.5"
+                                                  StrokeLineJoin="Round"/>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <ContentPresenter
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                IsHitTestVisible="False"
+                                TextElement.Foreground="#FFFFFF"/>
+
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   PopupAnimation="Fade">
+
+                                <Border Background="#303640"
+                                        BorderBrush="#46505E"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        MinWidth="{Binding ActualWidth,
+                                            RelativeSource={RelativeSource TemplatedParent}}">
+
+                                    <ScrollViewer MaxHeight="180"
+                                                  CanContentScroll="True">
+                                        <ItemsPresenter
+                                            KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ComboBorder"
+                                        Property="BorderBrush"
+                                        Value="#64748B"/>
+                            </Trigger>
+
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="ComboBorder"
+                                        Property="BorderBrush"
+                                        Value="#4779D0"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Border Background="#292E36"
+            CornerRadius="12"
+            Margin="25"
+            Padding="30"
+            BorderBrush="#3A414C"
+            BorderThickness="1">
+
+        <StackPanel VerticalAlignment="Center">
+
+            <TextBlock Text="Task Manager"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#E5E7EB"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock Text="{DynamicResource LoginSubtitle}"
+                       FontSize="14"
+                       Foreground="#A0A9B7"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <TextBlock Text="{DynamicResource Language}"
+                       Margin="0,0,0,5"
+                       Foreground="#C5CBD5"/>
+
+            <ComboBox x:Name="LanguageComboBox"
+                      Height="34"
+                      Margin="0,0,0,15"
+                      SelectionChanged="LanguageComboBox_SelectionChanged"
+                      Style="{StaticResource LoginComboBox}">
+
+                <ComboBoxItem Content="Русский" Tag="ru"/>
+                <ComboBoxItem Content="English" Tag="en"/>
+
+            </ComboBox>
+
+            <TextBlock Text="{DynamicResource Email}"
+                       Margin="0,0,0,5"
+                       Foreground="#C5CBD5"/>
+
+            <TextBox x:Name="EmailTextBox"
+                     Text="{Binding Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Height="38"
+                     Padding="8"
+                     FontSize="14"
+                     Margin="0,0,0,15"
+                     Style="{StaticResource LoginInput}"/>
+
+            <TextBlock Text="{DynamicResource Password}"
+                       Margin="0,0,0,5"
+                       Foreground="#C5CBD5"/>
+
+            <PasswordBox x:Name="PasswordBox"
+                         Height="38"
+                         Padding="8"
+                         FontSize="14"
+                         Margin="0,0,0,20"
+                         Style="{StaticResource LoginPasswordInput}"/>
+
+            <Button Content="{DynamicResource Login}"
+                    Height="42"
+                    FontSize="15"
+                    FontWeight="SemiBold"
+                    Click="LoginButton_Click"
+                    Style="{StaticResource LoginPrimaryButton}"/>
+
+            <TextBlock Text="{DynamicResource NoAccount}"
+                       HorizontalAlignment="Center"
+                       Margin="0,20,0,5"
+                       Foreground="#929CAB"/>
+
+            <Button Content="{DynamicResource Register}"
+                    Height="35"
+                    Click="RegisterButton_Click"
+                    Style="{StaticResource LoginSecondaryButton}"/>
+
+        </StackPanel>
+    </Border>
+</Window>

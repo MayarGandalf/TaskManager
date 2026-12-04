@@ -1,0 +1,133 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+	<!-- Common -->
+	<sys:String x:Key="Language">Язык</sys:String>
+	<sys:String x:Key="Save">Сохранить</sys:String>
+	<sys:String x:Key="Cancel">Отмена</sys:String>
+	<sys:String x:Key="Delete">Удалить</sys:String>
+	<sys:String x:Key="Edit">Изменить</sys:String>
+	<sys:String x:Key="Create">Создать</sys:String>
+	<sys:String x:Key="Close">Закрыть</sys:String>
+
+	<!-- Navigation -->
+	<sys:String x:Key="Home">Главная</sys:String>
+	<sys:String x:Key="Projects">Проекты</sys:String>
+	<sys:String x:Key="Tasks">Задачи</sys:String>
+	<sys:String x:Key="Settings">Настройки</sys:String>
+	<sys:String x:Key="Welcome">Добро пожаловать!</sys:String>
+
+	<!-- Tasks -->
+	<sys:String x:Key="NewTask">Новая задача</sys:String>
+	<sys:String x:Key="TaskTitle">Название задачи</sys:String>
+	<sys:String x:Key="Description">Описание</sys:String>
+	<sys:String x:Key="Priority">Приоритет</sys:String>
+	<sys:String x:Key="Status">Статус</sys:String>
+	<sys:String x:Key="DueDate">Срок выполнения</sys:String>
+
+	<!-- Statuses -->
+	<sys:String x:Key="Todo">К выполнению</sys:String>
+	<sys:String x:Key="InProgress">В процессе</sys:String>
+	<sys:String x:Key="Review">На проверке</sys:String>
+	<sys:String x:Key="Completed">Завершено</sys:String>
+	<sys:String x:Key="Cancelled">Отменено</sys:String>
+
+	<!-- Priorities -->
+	<sys:String x:Key="Low">Низкий</sys:String>
+	<sys:String x:Key="Medium">Средний</sys:String>
+	<sys:String x:Key="High">Высокий</sys:String>
+	<sys:String x:Key="Critical">Критический</sys:String>
+
+	<!-- Authentication -->
+	<sys:String x:Key="LoginTitle">Task Manager — Вход</sys:String>
+	<sys:String x:Key="LoginSubtitle">Войдите в свой аккаунт</sys:String>
+	<sys:String x:Key="Email">Email</sys:String>
+	<sys:String x:Key="Password">Пароль</sys:String>
+	<sys:String x:Key="Login">Войти</sys:String>
+	<sys:String x:Key="NoAccount">Нет аккаунта?</sys:String>
+	<sys:String x:Key="Register">Зарегистрироваться</sys:String>
+	<sys:String x:Key="RegisterTitle">Task Manager — Регистрация</sys:String>
+	<sys:String x:Key="CreateAccount">Создать аккаунт</sys:String>
+	<sys:String x:Key="Username">Имя пользователя</sys:String>
+	<sys:String x:Key="ConfirmPassword">Повторите пароль</sys:String>
+	<sys:String x:Key="BackToLogin">Назад ко входу</sys:String>
+
+	<!-- Messages -->
+	<sys:String x:Key="LoginError">Ошибка входа</sys:String>
+	<sys:String x:Key="RegisterError">Ошибка регистрации</sys:String>
+	<sys:String x:Key="Error">Ошибка</sys:String>
+	<sys:String x:Key="PasswordMismatch">Пароли не совпадают.</sys:String>
+	<sys:String x:Key="UserIdError">Не удалось получить ID пользователя.</sys:String>
+	<sys:String x:Key="LoginException">Произошла ошибка при входе.</sys:String>
+	<sys:String x:Key="RegisterException">Не удалось зарегистрироваться:</sys:String>
+	<sys:String x:Key="RegistrationSuccess">Аккаунт успешно создан! Теперь войдите в систему.</sys:String>
+	<sys:String x:Key="RegistrationCompleted">Регистрация завершена</sys:String>
+
+	<sys:String x:Key="SidebarMenu">МЕНЮ</sys:String>
+	<sys:String x:Key="SidebarMyProjects">Мои проекты</sys:String>
+	<sys:String x:Key="MainTabHome">Главная</sys:String>
+	<sys:String x:Key="MainPageTitle">Главная</sys:String>
+	<sys:String x:Key="ProjectsSectionTitle">Мои проекты</sys:String>
+	<sys:String x:Key="CreateProject">+ Создать проект</sys:String>
+	<sys:String x:Key="CreatedLabel">Создано:</sys:String>
+	<sys:String x:Key="EmptyProjects">У вас пока нет проектов.&#10;Создайте первый проект!</sys:String>
+	<sys:String x:Key="WelcomeUser">Добро пожаловать, {0}!</sys:String>
+	<sys:String x:Key="DeleteProjectConfirmation">Вы действительно хотите удалить проект «{0}»?&#10;&#10;Это действие нельзя отменить.</sys:String>
+	<sys:String x:Key="DeleteProjectTitle">Удаление проекта</sys:String>
+	<sys:String x:Key="ProjectDeleted">Проект успешно удалён.</sys:String>
+	<sys:String x:Key="Success">Успех</sys:String>
+	<sys:String x:Key="LoadProjectsError">Не удалось загрузить проекты.</sys:String>
+	<sys:String x:Key="DeleteProjectError">Не удалось удалить проект.</sys:String>
+	<sys:String x:Key="CloseTab">Закрыть вкладку</sys:String>
+
+	<!-- Доска задач -->
+	<sys:String x:Key="ProjectLabel">ПРОЕКТ</sys:String>
+	<sys:String x:Key="TaskBoardTitle">Доска задач</sys:String>
+	<sys:String x:Key="DragTasksHint">Перетаскивайте задачи между колонками</sys:String>
+	<sys:String x:Key="CreateTask">+ Создать задачу</sys:String>
+	<sys:String x:Key="PriorityLabel">Приоритет:</sys:String>
+	<sys:String x:Key="DueDateLabel">Срок:</sys:String>
+
+	<!-- Приоритеты -->
+	<sys:String x:Key="PriorityLow">Низкий</sys:String>
+	<sys:String x:Key="PriorityMedium">Средний</sys:String>
+	<sys:String x:Key="PriorityHigh">Высокий</sys:String>
+	<sys:String x:Key="PriorityCritical">Критический</sys:String>
+
+	<!-- Статусы -->
+	<sys:String x:Key="StatusTodo">К выполнению</sys:String>
+	<sys:String x:Key="StatusInProgress">В работе</sys:String>
+	<sys:String x:Key="StatusReview">На проверке</sys:String>
+	<sys:String x:Key="StatusCompleted">Завершено</sys:String>
+	<sys:String x:Key="StatusCancelled">Отменено</sys:String>
+
+	<!-- Редактор задачи -->
+	<sys:String x:Key="TaskEditorTitle">Задача</sys:String>
+	<sys:String x:Key="TaskEditorSubtitle">Заполните информацию о задаче</sys:String>
+	<sys:String x:Key="EditTaskTitle">Редактирование задачи</sys:String>
+	<sys:String x:Key="EnterTaskTitle">Введите название задачи.</sys:String>
+	<sys:String x:Key="SelectPriorityAndStatus">Выберите приоритет и статус задачи.</sys:String>
+	<sys:String x:Key="Validation">Проверка данных</sys:String>
+	<sys:String x:Key="TaskCreated">Задача успешно создана!</sys:String>
+	<sys:String x:Key="TaskSaved">Изменения успешно сохранены!</sys:String>
+	<sys:String x:Key="SaveTaskError">Не удалось сохранить задачу.</sys:String>
+	<sys:String x:Key="Reason">Причина</sys:String>
+
+	<!-- Сообщения -->
+	<sys:String x:Key="LoadTasksError">Не удалось загрузить задачи.</sys:String>
+	<sys:String x:Key="ChangeTaskStatusError">Не удалось изменить статус задачи.</sys:String>
+	<sys:String x:Key="DeleteTaskConfirmation">Вы действительно хотите удалить задачу «{0}»?&#10;&#10;Это действие нельзя отменить.</sys:String>
+	<sys:String x:Key="DeleteTaskTitle">Удаление задачи</sys:String>
+	<sys:String x:Key="TaskDeleted">Задача успешно удалена.</sys:String>
+	<sys:String x:Key="DeleteTaskError">Не удалось удалить задачу.</sys:String>
+	<!-- Редактирование проекта -->
+	<sys:String x:Key="ProjectEditTitle">Редактирование проекта</sys:String>
+	<sys:String x:Key="ProjectEditSubtitle">Измените информацию о проекте</sys:String>
+	<sys:String x:Key="ProjectName">Название проекта</sys:String>
+	<sys:String x:Key="EnterProjectName">Введите название проекта.</sys:String>
+	<sys:String x:Key="ProjectValidation">Проверка данных</sys:String>
+	<sys:String x:Key="ProjectSaved">Изменения успешно сохранены!</sys:String>
+	<sys:String x:Key="SaveProjectError">Не удалось сохранить изменения.</sys:String>
+</ResourceDictionary>

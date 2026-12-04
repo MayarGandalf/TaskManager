@@ -1,0 +1,409 @@
+﻿<Window x:Class="TaskManager.UI.Views.TaskEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource TaskEditorTitle}"
+        Height="650"
+        Width="550"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#202329"
+        Foreground="#E5E7EB">
+
+    <Window.Resources>
+
+        <!-- Поля ввода -->
+        <Style x:Key="EditorInput" TargetType="TextBox">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#46505E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#FFFFFF"/>
+        </Style>
+
+        <!-- Элемент выпадающего списка -->
+        <Style x:Key="EditorComboBoxItemStyle"
+               TargetType="{x:Type ComboBoxItem}">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="#414B5A"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="#414B5A"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#777F8B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Полностью тёмный ComboBox -->
+        <Style x:Key="EditorComboBox" TargetType="{x:Type ComboBox}">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#46505E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="ItemContainerStyle"
+                    Value="{StaticResource EditorComboBoxItemStyle}"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility"
+                    Value="Auto"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ComboBox}">
+                        <Grid>
+
+                            <Border x:Name="ComboBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"/>
+
+                            <ToggleButton
+                                x:Name="DropDownToggle"
+                                Focusable="False"
+                                IsChecked="{Binding IsDropDownOpen,
+                                    RelativeSource={RelativeSource TemplatedParent},
+                                    Mode=TwoWay}"
+                                ClickMode="Press"
+                                Background="Transparent"
+                                BorderThickness="0">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                        <Grid Background="Transparent">
+                                            <Path HorizontalAlignment="Right"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,12,0"
+                                                  Data="M 0 0 L 4 4 L 8 0"
+                                                  Stroke="#C5CBD5"
+                                                  StrokeThickness="1.5"
+                                                  StrokeLineJoin="Round"/>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <ContentPresenter
+                                x:Name="SelectionPresenter"
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                IsHitTestVisible="False"
+                                TextElement.Foreground="#FFFFFF"/>
+
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   PopupAnimation="Fade">
+
+                                <Border Background="#303640"
+                                        BorderBrush="#46505E"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        MinWidth="{Binding ActualWidth,
+                                            RelativeSource={RelativeSource TemplatedParent}}">
+
+                                    <ScrollViewer
+                                        MaxHeight="220"
+                                        CanContentScroll="True"
+                                        SnapsToDevicePixels="True">
+                                        <ItemsPresenter
+                                            KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+
+                                </Border>
+                            </Popup>
+
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ComboBorder"
+                                        Property="BorderBrush"
+                                        Value="#64748B"/>
+                            </Trigger>
+
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="ComboBorder"
+                                        Property="BorderBrush"
+                                        Value="#4779D0"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Календарь -->
+        <Style x:Key="EditorDatePicker" TargetType="DatePicker">
+            <Setter Property="Background" Value="#303640"/>
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="BorderBrush" Value="#46505E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- Кнопка отмены -->
+        <Style x:Key="EditorCancelButton" TargetType="Button">
+            <Setter Property="Background" Value="#363D47"/>
+            <Setter Property="Foreground" Value="#D0D6DF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#414B5A"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#2B3038"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Кнопка сохранения -->
+        <Style x:Key="EditorSaveButton" TargetType="Button">
+            <Setter Property="Background" Value="#4779D0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#5688DF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#365FA8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,22">
+
+            <TextBlock x:Name="WindowTitleTextBlock"
+                       Text="{DynamicResource NewTask}"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Foreground="#E5E7EB"/>
+
+            <TextBlock Text="{DynamicResource TaskEditorSubtitle}"
+                       FontSize="13"
+                       Foreground="#929CAB"
+                       Margin="0,7,0,0"/>
+        </StackPanel>
+
+        <!-- Название -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+
+            <TextBlock Text="{DynamicResource TaskTitle}"
+                       FontWeight="SemiBold"
+                       Foreground="#C5CBD5"
+                       Margin="0,0,0,7"/>
+
+            <TextBox x:Name="TitleTextBox"
+                     Text="{Binding TaskTitle, UpdateSourceTrigger=PropertyChanged}"
+                     Height="38"
+                     FontSize="14"
+                     Padding="8"
+                     MaxLength="150"
+                     Style="{StaticResource EditorInput}"/>
+        </StackPanel>
+
+        <!-- Описание -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,15">
+
+            <TextBlock Text="{DynamicResource Description}"
+                       FontWeight="SemiBold"
+                       Foreground="#C5CBD5"
+                       Margin="0,0,0,7"/>
+
+            <TextBox x:Name="DescriptionTextBox"
+                     Text="{Binding TaskDescription, UpdateSourceTrigger=PropertyChanged}"
+                     Height="90"
+                     FontSize="14"
+                     Padding="8"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     Style="{StaticResource EditorInput}"/>
+        </StackPanel>
+
+        <!-- Приоритет -->
+        <StackPanel Grid.Row="3" Margin="0,0,0,15">
+
+            <TextBlock Text="{DynamicResource Priority}"
+                       FontWeight="SemiBold"
+                       Foreground="#C5CBD5"
+                       Margin="0,0,0,7"/>
+
+            <ComboBox x:Name="PriorityComboBox"
+                      SelectedValue="{Binding SelectedPriority, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      Height="36"
+                      FontSize="14"
+                      SelectedValuePath="Tag"
+                      Style="{StaticResource EditorComboBox}">
+
+                <ComboBoxItem Content="{DynamicResource PriorityLow}"
+                              Tag="Low"/>
+
+                <ComboBoxItem Content="{DynamicResource PriorityMedium}"
+                              Tag="Medium"/>
+
+                <ComboBoxItem Content="{DynamicResource PriorityHigh}"
+                              Tag="High"/>
+
+                <ComboBoxItem Content="{DynamicResource PriorityCritical}"
+                              Tag="Critical"/>
+
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Статус -->
+        <StackPanel Grid.Row="4" Margin="0,0,0,15">
+
+            <TextBlock Text="{DynamicResource Status}"
+                       FontWeight="SemiBold"
+                       Foreground="#C5CBD5"
+                       Margin="0,0,0,7"/>
+
+            <ComboBox x:Name="StatusComboBox"
+                      SelectedValue="{Binding SelectedStatus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      Height="36"
+                      FontSize="14"
+                      SelectedValuePath="Tag"
+                      Style="{StaticResource EditorComboBox}">
+
+                <ComboBoxItem Content="{DynamicResource StatusTodo}"
+                              Tag="Todo"/>
+
+                <ComboBoxItem Content="{DynamicResource StatusInProgress}"
+                              Tag="InProgress"/>
+
+                <ComboBoxItem Content="{DynamicResource StatusReview}"
+                              Tag="Review"/>
+
+                <ComboBoxItem Content="{DynamicResource StatusCompleted}"
+                              Tag="Completed"/>
+
+                <ComboBoxItem Content="{DynamicResource StatusCancelled}"
+                              Tag="Cancelled"/>
+
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Срок -->
+        <StackPanel Grid.Row="5" Margin="0,0,0,15">
+
+            <TextBlock Text="{DynamicResource DueDate}"
+                       FontWeight="SemiBold"
+                       Foreground="#C5CBD5"
+                       Margin="0,0,0,7"/>
+
+            <DatePicker x:Name="DueDatePicker"
+                        SelectedDate="{Binding DueDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        Height="36"
+                        FontSize="14"
+                        SelectedDateFormat="Short"
+                        Style="{StaticResource EditorDatePicker}"/>
+        </StackPanel>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="7"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+
+            <Button Content="{DynamicResource Cancel}"
+                    Width="100"
+                    Height="38"
+                    Margin="0,0,10,0"
+                    Click="CancelButton_Click"
+                    Style="{StaticResource EditorCancelButton}"/>
+
+            <Button x:Name="SaveButton"
+                    Content="{DynamicResource Create}"
+                    Width="120"
+                    Height="38"
+                    Click="SaveButton_Click"
+                    Style="{StaticResource EditorSaveButton}"/>
+
+        </StackPanel>
+    </Grid>
+</Window>
